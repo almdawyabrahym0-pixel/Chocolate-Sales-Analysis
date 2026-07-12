@@ -1,5 +1,6 @@
 # Chocolate-Sales-Analysis
 "Comprehensive data analysis of chocolate sales performance, featuring revenue insights, geographical trends, and strategic business recommendations using Excel and Power BI."
+
 🍫 Chocolate Sales Analysis Project
 📖 Project Overview
 This project focuses on performing an end-to-end data analysis of a global chocolate sales dataset. The project demonstrates proficiency in data preprocessing, cleaning, exploratory data analysis (EDA), and database integration using Python and SQL Server.
