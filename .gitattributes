@@ -1,5 +1,4 @@
 # The deliverable for this project is the Excel workbook and the Power BI report.
-# The notebook and the SQL queries are supporting material, so they are kept out of
-# the language statistics.
+# The notebook is supporting material, so it is kept out of the language statistics;
+# the SQL file is kept in them so the repo shows the query language it is written in.
 *.ipynb linguist-vendored linguist-detectable=false
-*.sql linguist-vendored linguist-detectable=false
