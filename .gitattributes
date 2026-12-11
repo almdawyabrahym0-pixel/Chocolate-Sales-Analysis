@@ -1,0 +1,5 @@
+# The deliverable for this project is the Excel workbook and the Power BI report.
+# The notebook and the SQL file are kept as supporting material, not as the main
+# language of the repository, so they are excluded from the language statistics.
+*.ipynb linguist-vendored
+sql/*.sql linguist-vendored
