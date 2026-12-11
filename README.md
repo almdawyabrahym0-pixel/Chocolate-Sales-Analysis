@@ -45,19 +45,21 @@ Salesperson Performance: Ranking salespeople within each region.
 Dashboard Readiness: A Power BI model built for the report, using the cleaned data as its source.
 
 📂 Repository Contents
-data/Chocolate_Sales.csv: The raw dataset.
+Data/Chocolate_Sales.csv: The raw dataset.
 
-data/Cleaned_Chocolate_Sales.xlsx: The cleaned dataset ready for reporting.
+Data/Cleaned_Chocolate_Sales.xlsx: The cleaned dataset ready for reporting.
 
-power bi/Dashboard chocolate.pbix: The Power BI report.
+Dashboard/Chocolate_dashboard.pbix: The Power BI report.
 
-power bi/Screenshot: Preview images of the dashboard.
+Dashboard/Screenshot: Preview image of the dashboard.
+
+Dashboard/Logo: Logo files used in the report.
 
 Description/: Project description decks in Arabic and English.
 
-Python code/Python script.ipynb: The Python notebook kept with the project.
+Python/Python_script.ipynb: The Python notebook kept with the project.
 
-sql/Query sql.sql: The SQL queries kept with the project.
+SQL/Query_chocolate_sales.sql: The SQL queries kept with the project.
 
 🚀 Future Enhancements
 Incorporating more advanced visualizations using Power BI/Tableau.
@@ -65,6 +67,6 @@ Incorporating more advanced visualizations using Power BI/Tableau.
 Automating the refresh so the report stays in sync with live data sources.
 
 💡 How to use:
-Open data/Cleaned_Chocolate_Sales.xlsx to see the cleaned dataset.
+Open Data/Cleaned_Chocolate_Sales.xlsx to see the cleaned dataset.
 
-Open power bi/Dashboard chocolate.pbix in Power BI Desktop to explore the report.
+Open Dashboard/Chocolate_dashboard.pbix in Power BI Desktop to explore the report.
