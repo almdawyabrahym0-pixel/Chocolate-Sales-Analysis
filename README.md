@@ -6,11 +6,7 @@
 This project focuses on performing an end-to-end data analysis of a global chocolate sales dataset. The project demonstrates proficiency in data preprocessing, cleaning, exploratory data analysis (EDA), and database integration using Python and SQL Server.
 
 🛠 Tech Stack
-Language: Python (Pandas)
-
-Database: SQL Server
-
-Environment: Jupyter Notebook
+Tools: Excel, Power BI
 
 Key Tasks: Data cleaning, handling missing values, standardizing formats, and analytical querying.
 
