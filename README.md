@@ -1,9 +1,9 @@
 # Chocolate-Sales-Analysis
-"Comprehensive data analysis of chocolate sales performance, featuring revenue insights, geographical trends, and strategic business recommendations using Excel and Power BI."
 
 🍫 Chocolate Sales Analysis Project
+
 📖 Project Overview
-This project focuses on performing an end-to-end data analysis of a global chocolate sales dataset. The project demonstrates proficiency in data preprocessing, cleaning, exploratory data analysis (EDA), and database integration using Python and SQL Server.
+This project focuses on performing an end-to-end data analysis of a global chocolate sales dataset. The project demonstrates proficiency in data preprocessing, cleaning, exploratory data analysis (EDA), and dashboard reporting using Excel and Power BI.
 
 🛠 Tech Stack
 Tools: Excel, Power BI
@@ -13,54 +13,58 @@ Key Tasks: Data cleaning, handling missing values, standardizing formats, and an
 ⚙️ Workflow & Data Pipeline
 The analysis followed a rigorous pipeline:
 
-Data Cleaning:
+Data Cleaning (Excel):
 
 Handled missing values in Discount_Pct, Price_per_Box, Marketing_Spend, and Amount using median imputation.
 
-Standardized text data (Products, Countries, Channels, Salespeople) using string stripping and title casing.
+Standardized text data (Products, Countries, Channels, Salespeople) using string trimming and consistent capitalization.
 
-Cleaned monetary data by removing symbols and converting to numeric types.
+Cleaned monetary data by removing symbols and converting the values to numbers.
 
 Validated data integrity by removing duplicates and filtering out illogical records.
 
-Database Integration:
+Dashboard Reporting (Power BI):
 
-Exported cleaned datasets for reporting.
+Exported the cleaned dataset for reporting as Cleaned_Chocolate_Sales.xlsx.
 
-Automated data migration into SQL Server for advanced querying and business intelligence readiness.
+Built the Power BI report from the cleaned data, with measures for revenue, average order value, and product, regional and monthly performance.
 
-📊 Analytical Insights (SQL Capabilities)
-The project utilizes advanced SQL techniques to extract business value, including:
+📊 Analytical Insights
+The dashboard answers the questions that matter for the business, including:
 
-Performance Metrics: Aggregation of total revenue and average order values.
+Performance Metrics: Total revenue and average order values.
 
-Product Performance: Identifying top-selling products by volume and revenue.
+Product Performance: Top-selling products by volume and revenue.
 
 Regional Analysis: Sales breakdowns by country to pinpoint key markets.
 
-Time-Series Analysis: Tracking monthly sales trends over time.
+Time-Series Analysis: Monthly sales trends over time.
 
-Window Functions: Using RANK() to evaluate salesperson performance per region.
+Salesperson Performance: Ranking salespeople within each region.
 
-Dashboard Readiness: Creation of SQL VIEW objects specifically for integration with Power BI.
+Dashboard Readiness: A Power BI model built for the report, using the cleaned data as its source.
 
 📂 Repository Contents
-Chocolate_Sales.csv: The raw dataset.
+data/Chocolate_Sales.csv: The raw dataset.
 
-Cleaned_Chocolate_Sales.xlsx: The final processed file ready for presentation.
+data/Cleaned_Chocolate_Sales.xlsx: The cleaned dataset ready for reporting.
 
-Data_Cleaning_Analysis.ipynb: The Jupyter Notebook containing the full Python ETL process.
+power bi/Dashboard chocolate.pbix: The Power BI report.
 
-SQL_Analytics_Queries.sql: A collection of SQL queries used for business intelligence reporting.
+power bi/Screenshot: Preview images of the dashboard.
+
+Description/: Project description decks in Arabic and English.
+
+Python code/Python script.ipynb: The Python notebook kept with the project.
+
+sql/Query sql.sql: The SQL queries kept with the project.
 
 🚀 Future Enhancements
 Incorporating more advanced visualizations using Power BI/Tableau.
 
-Automating the ETL process to sync directly with live data sources.
+Automating the refresh so the report stays in sync with live data sources.
 
 💡 How to use:
-Ensure you have the required Python libraries installed: pip install pandas sqlalchemy pyodbc.
+Open data/Cleaned_Chocolate_Sales.xlsx to see the cleaned dataset.
 
-Update the connection strings in the notebook to match your local SQL Server instance.
-
-Run the notebook to process the data and export it to your database.
+Open power bi/Dashboard chocolate.pbix in Power BI Desktop to explore the report.
