@@ -1,72 +1,36 @@
-# Chocolate-Sales-Analysis
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2600&pause=900&color=E11D48&center=true&vCenter=true&width=760&height=44&lines=Chocolate+Sales+Analysis" alt="Chocolate Sales Analysis" />
+</p>
 
-🍫 Chocolate Sales Analysis Project
+<p align="center">
+  An end-to-end analysis of 200,000 chocolate orders: product, market and channel performance, from a messy raw file to a reporting dashboard.
+</p>
 
-📖 Project Overview
-This project focuses on performing an end-to-end data analysis of a global chocolate sales dataset. The project demonstrates proficiency in data preprocessing, cleaning, exploratory data analysis (EDA), and dashboard reporting using Excel and Power BI.
+<p align="center">
+  <img src="https://img.shields.io/badge/Excel-121828?style=for-the-badge&logo=microsoftexcel&logoColor=e11d48" alt="Excel" />
+  <img src="https://img.shields.io/badge/Power_BI-121828?style=for-the-badge&logo=powerbi&logoColor=e11d48" alt="Power BI" />
+  <img src="https://img.shields.io/badge/Python-121828?style=for-the-badge&logo=python&logoColor=e11d48" alt="Python" />
+  <img src="https://img.shields.io/badge/SQL-121828?style=for-the-badge&logo=microsoftsqlserver&logoColor=e11d48" alt="SQL" />
+  <a href="https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/"><img src="https://img.shields.io/badge/Live_dashboard-e11d48?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
+</p>
 
-🛠 Tech Stack
-Tools: Excel, Power BI
+<p align="center">
+  <a href="https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/"><img src="Dashboard/Screenshot/Dashboard_overview.png" alt="Chocolate sales dashboard overview" width="100%" /></a>
+</p>
 
-Key Tasks: Data cleaning, handling missing values, standardizing formats, and analytical querying.
+### What it answers
 
-⚙️ Workflow & Data Pipeline
-The analysis followed a rigorous pipeline:
+- **How the business splits by channel.** 200,000 orders in total: Retail 116,505, Wholesale 59,244 and Online 24,251.
+- **Which markets matter.** Australia is the largest by order count (92,594), then Brazil (52,960), Germany (25,269), India (17,514) and Japan (11,663).
+- **Which product carries the range.** 70% Dark Bar is the most ordered product at 64,800 orders out of 12 products, and the dashboard ranks products by volume and by revenue.
+- **What has to be fixed first.** The raw file has missing values in Discount_Pct, Price_per_Box, Marketing_Spend and Amount, plus negative box counts, so cleaning comes before any total is trusted.
 
-Data Cleaning (Excel):
+### How it was built
 
-Handled missing values in Discount_Pct, Price_per_Box, Marketing_Spend, and Amount using median imputation.
+`Python/Python_script.ipynb` and Excel clean `Data/Chocolate_Sales.csv` into `Data/Cleaned_Chocolate_Sales.xlsx`, with median imputation for the missing money fields, trimmed and standardised text, and duplicate and illogical rows removed; `SQL/Query_chocolate_sales.sql` holds the revenue, average order value, top-product and salesperson queries; `Dashboard/Chocolate_dashboard.pbix` is the Power BI report, and `Description/` keeps the Arabic and English project decks; `index.html` renders the web dashboard.
 
-Standardized text data (Products, Countries, Channels, Salespeople) using string trimming and consistent capitalization.
-
-Cleaned monetary data by removing symbols and converting the values to numbers.
-
-Validated data integrity by removing duplicates and filtering out illogical records.
-
-Dashboard Reporting (Power BI):
-
-Exported the cleaned dataset for reporting as Cleaned_Chocolate_Sales.xlsx.
-
-Built the Power BI report from the cleaned data, with measures for revenue, average order value, and product, regional and monthly performance.
-
-📊 Analytical Insights
-The dashboard answers the questions that matter for the business, including:
-
-Performance Metrics: Total revenue and average order values.
-
-Product Performance: Top-selling products by volume and revenue.
-
-Regional Analysis: Sales breakdowns by country to pinpoint key markets.
-
-Time-Series Analysis: Monthly sales trends over time.
-
-Salesperson Performance: Ranking salespeople within each region.
-
-Dashboard Readiness: A Power BI model built for the report, using the cleaned data as its source.
-
-📂 Repository Contents
-Data/Chocolate_Sales.csv: The raw dataset.
-
-Data/Cleaned_Chocolate_Sales.xlsx: The cleaned dataset ready for reporting.
-
-Dashboard/Chocolate_dashboard.pbix: The Power BI report.
-
-Dashboard/Screenshot: Preview image of the dashboard.
-
-Dashboard/Logo: Logo files used in the report.
-
-Description/: Project description decks in Arabic and English.
-
-Python/Python_script.ipynb: The Python notebook kept with the project.
-
-SQL/Query_chocolate_sales.sql: The SQL queries kept with the project.
-
-🚀 Future Enhancements
-Incorporating more advanced visualizations using Power BI/Tableau.
-
-Automating the refresh so the report stays in sync with live data sources.
-
-💡 How to use:
-Open Data/Cleaned_Chocolate_Sales.xlsx to see the cleaned dataset.
-
-Open Dashboard/Chocolate_dashboard.pbix in Power BI Desktop to explore the report.
+<p align="center">
+  <a href="https://github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis"><img src="https://img.shields.io/badge/Repository-121828?style=for-the-badge&logo=github&logoColor=white" alt="Repository" /></a>
+  <a href="https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/"><img src="https://img.shields.io/badge/Live_dashboard-e11d48?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
+  <a href="https://almdawyabrahym0-pixel.github.io/Portfolio/"><img src="https://img.shields.io/badge/Portfolio-0a0d14?style=for-the-badge&logo=googlechrome&logoColor=e11d48" alt="Portfolio" /></a>
+</p>
