@@ -1,36 +1,101 @@
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=2600&pause=900&color=E11D48&center=true&vCenter=true&width=760&height=44&lines=Chocolate+Sales+Analysis" alt="Chocolate Sales Analysis" />
-</p>
+# Chocolate Sales Analysis — Business Case Study
 
-<p align="center">
-  An end-to-end analysis of 200,000 chocolate orders: product, market and channel performance, from a messy raw file to a reporting dashboard.
-</p>
+An end-to-end sales analytics project built with Python, SQL Server, Excel and Power BI. The repository currently contains a 200,000-row sales file, a cleaning notebook, SQL analysis, a Power BI report and a published web dashboard.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Excel-121828?style=for-the-badge&logo=microsoftexcel&logoColor=e11d48" alt="Excel" />
-  <img src="https://img.shields.io/badge/Power_BI-121828?style=for-the-badge&logo=powerbi&logoColor=e11d48" alt="Power BI" />
-  <img src="https://img.shields.io/badge/Python-121828?style=for-the-badge&logo=python&logoColor=e11d48" alt="Python" />
-  <img src="https://img.shields.io/badge/SQL-121828?style=for-the-badge&logo=microsoftsqlserver&logoColor=e11d48" alt="SQL" />
-  <a href="https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/"><img src="https://img.shields.io/badge/Live_dashboard-e11d48?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
-</p>
+> **Data integrity note:** The repository does not yet document a verifiable original dataset publisher or business owner. Treat the records as an analytical dataset, not audited company results, until provenance is confirmed. No profit or ROI claim is made because product cost and contribution-margin fields are not documented.
 
-<p align="center">
-  <a href="https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/"><img src="Dashboard/Screenshot/Dashboard_overview.png" alt="Chocolate sales dashboard overview" width="100%" /></a>
-</p>
+## Executive summary
 
-### What it answers
+This project explores how sales vary across products, countries, sales channels and salespeople. It is designed to answer practical commercial questions:
 
-- **How the business splits by channel.** 200,000 orders in total: Retail 116,505, Wholesale 59,244 and Online 24,251.
-- **Which markets matter.** Australia is the largest by order count (92,594), then Brazil (52,960), Germany (25,269), India (17,514) and Japan (11,663).
-- **Which product carries the range.** 70% Dark Bar is the most ordered product at 64,800 orders out of 12 products, and the dashboard ranks products by volume and by revenue.
-- **What has to be fixed first.** The raw file has missing values in Discount_Pct, Price_per_Box, Marketing_Spend and Amount, plus negative box counts, so cleaning comes before any total is trusted.
+- Which products and markets contribute most to recorded sales?
+- How is recorded revenue distributed across channels?
+- How does revenue change over time?
+- Which salespeople lead on recorded revenue?
+- Where do data-quality issues affect the reliability of reporting?
 
-### How it was built
+## Business problem
 
-`Python/Python_script.ipynb` and Excel clean `Data/Chocolate_Sales.csv` into `Data/Cleaned_Chocolate_Sales.xlsx`, with median imputation for the missing money fields, trimmed and standardised text, and duplicate and illogical rows removed; `SQL/Query_chocolate_sales.sql` holds the revenue, average order value, top-product and salesperson queries; `Dashboard/Chocolate_dashboard.pbix` is the Power BI report, and `Description/` keeps the Arabic and English project decks; `index.html` renders the web dashboard.
+A sales team needs a consistent view of commercial performance. Raw order exports can contain missing dates, inconsistent numeric formats, duplicate records and implausible quantities. If these issues are not handled transparently, dashboards may report misleading revenue, order and volume metrics.
 
-<p align="center">
-  <a href="https://github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis"><img src="https://img.shields.io/badge/Repository-121828?style=for-the-badge&logo=github&logoColor=white" alt="Repository" /></a>
-  <a href="https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/"><img src="https://img.shields.io/badge/Live_dashboard-e11d48?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
-  <a href="https://almdawyabrahym0-pixel.github.io/Portfolio/"><img src="https://img.shields.io/badge/Portfolio-0a0d14?style=for-the-badge&logo=googlechrome&logoColor=e11d48" alt="Portfolio" /></a>
-</p>
+## Analytical approach
+
+1. **Profile the source data** — inspect schema, missingness, duplicate records, date coverage and numeric ranges.
+2. **Clean transparently** — standardise text, parse dates and numeric fields, remove exact duplicate rows, and preserve questionable records for explicit review.
+3. **Validate metrics** — distinguish revenue from profit; reconcile row counts and totals between Python, SQL and Power BI.
+4. **Analyse performance** — compare products, countries, channels, time periods and salespeople.
+5. **Communicate findings** — present a dashboard and recommendations only where the underlying data supports them.
+
+## Current repository assets
+
+| Asset | Purpose |
+|---|---|
+| `Data/Chocolate_Sales.csv` | Raw source file |
+| `Data/Cleaned_Chocolate_Sales.xlsx` | Existing cleaned workbook (legacy output; regenerate with the documented pipeline before relying on it) |
+| `Python/Python_script.ipynb` | Original exploratory notebook |
+| `Python/clean_data.py` | Reproducible cleaning and quality-report pipeline |
+| `SQL/Query_chocolate_sales.sql` | SQL analysis queries |
+| `Dashboard/Chocolate_dashboard.pbix` | Power BI report |
+| `Dashboard/Screenshot/Dashboard_overview.png` | Dashboard preview |
+| `index.html` | Published interactive web dashboard |
+| `tests/` | Automated data-cleaning tests |
+
+## Dashboard
+
+- **[Open the interactive dashboard](https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/)**
+- [View the dashboard screenshot](Dashboard/Screenshot/Dashboard_overview.png)
+- [Open the Power BI report file](Dashboard/Chocolate_dashboard.pbix)
+
+The Power BI file requires Power BI Desktop. The web dashboard is a separate published view; its figures should be reconciled with the cleaned dataset before being used for business decisions.
+
+## Data quality and metric definitions
+
+- **Revenue / Sales:** sum of the recorded `Amount` field. This is not profit.
+- **Orders:** count of non-null `Order_ID` values; confirm whether each row represents one order before interpreting this as unique orders.
+- **Boxes shipped:** sum of `Boxes_Shipped`. Negative values are flagged for investigation because they may represent returns or data errors.
+- **Average order value:** revenue divided by the count of valid order IDs, after confirming the row/order grain.
+- **Profit / ROI:** not calculated. Cost of goods sold, operating costs and a documented profit definition are not currently available.
+
+Missing `Amount` values are not median-imputed in the new pipeline because doing so invents revenue. Missing descriptive numeric fields are imputed only where the cleaning script explicitly documents the method. Rows with negative shipped quantities are retained and flagged rather than silently deleted.
+
+## Reproducible setup
+
+Python 3.10 or newer is recommended.
+
+```bash
+python -m venv .venv
+# Windows:
+.venv\\Scripts\\activate
+# macOS/Linux:
+source .venv/bin/activate
+
+pip install -r requirements.txt
+python Python/clean_data.py --input Data/Chocolate_Sales.csv --output-dir outputs
+python -m pytest
+```
+
+The pipeline writes a cleaned CSV and a JSON quality report to `outputs/`. It does not overwrite the original source file.
+
+## SQL Server
+
+1. Create or select a database.
+2. Import the cleaned CSV generated by the Python pipeline into a table named `chocolate_sales_table`.
+3. Open `SQL/Query_chocolate_sales.sql` in SQL Server Management Studio.
+4. Run the analysis queries after confirming the table and column types.
+
+The SQL script is written for SQL Server (T-SQL). Adjust the import/table setup for your own environment.
+
+## Limitations and next steps
+
+- Confirm and cite the original dataset source, license and collection context.
+- Reconcile the published HTML dashboard and Power BI report against the same cleaned dataset.
+- Investigate negative quantities and confirm whether they represent returns.
+- Confirm whether `Order_ID` is unique and whether each row is an order line or a complete order.
+- Add documented currency, timezone, tax and discount definitions.
+- Add cost data before attempting profit, margin or ROI analysis.
+
+## Author
+
+**Ibrahim Al-Maadawi** — Data Analyst
+
+[GitHub profile](https://github.com/almdawyabrahym0-pixel) · [Portfolio](https://almdawyabrahym0-pixel.github.io/Portfolio/)
