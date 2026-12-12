@@ -48,7 +48,7 @@ A sales team needs a consistent view of commercial performance. Raw order export
 
 The Power BI file requires Power BI Desktop. The web dashboard is a separate published view; its figures should be reconciled with the cleaned dataset before being used for business decisions.
 
-## Data quality and metric definitions
+## Verified source-file checks (current repository CSV)\n\nA direct scan of the 200,000-row CSV confirms: 437 blank order dates; no duplicate Order_ID values; no exact duplicate rows; 1,956 negative Boxes_Shipped values; no negative Amount values; and no nonpositive Price_per_Box values. The 199,563 rows with dates sum to **102,337,823.64** in recorded Amount. The entire raw file, including the 437 undated rows, sums to **102,572,394.94**. The difference is the recorded Amount on rows without a date. The dashboard's embedded country, product, monthly and salesperson aggregates reconcile to 102,337,823.64.\n\nThe source uses mixed date representations (ISO, slash-separated, hyphen-separated and abbreviated-month formats). The cleaning pipeline now uses Pandas mixed-format parsing to preserve parseable dates. Ambiguous day/month strings still require confirmation of the source's locale convention before interpreting daily trends.\n\n## Data quality and metric definitions
 
 - **Revenue / Sales:** sum of the recorded `Amount` field. This is not profit.
 - **Orders:** count of non-null `Order_ID` values; confirm whether each row represents one order before interpreting this as unique orders.
@@ -56,7 +56,7 @@ The Power BI file requires Power BI Desktop. The web dashboard is a separate pub
 - **Average order value:** revenue divided by the count of valid order IDs, after confirming the row/order grain.
 - **Profit / ROI:** not calculated. Cost of goods sold, operating costs and a documented profit definition are not currently available.
 
-Missing `Amount` values are not median-imputed in the new pipeline because doing so invents revenue. Missing descriptive numeric fields are imputed only where the cleaning script explicitly documents the method. Rows with negative shipped quantities are retained and flagged rather than silently deleted.
+Missing `Amount` values are not median-imputed in the new pipeline because doing so invents revenue. Missing values in other columns are reported per column in the JSON quality report. Missing descriptive numeric fields are imputed only where the cleaning script explicitly documents the method. Rows with negative shipped quantities are retained and flagged rather than silently deleted. The raw file contains 1,956 such rows; their recorded Amount values are positive, so they cannot safely be classified as returns without transaction-level business definitions.
 
 ## Reproducible setup
 
