@@ -39,8 +39,10 @@ def clean_sales(input_path: str | Path) -> tuple[pd.DataFrame, dict]:
         cleaned = df[column].astype("string").str.replace(r"[$,]", "", regex=True).str.strip()
         df[column] = pd.to_numeric(cleaned, errors="coerce")
 
-    df["Order_Date"] = pd.to_datetime(df["Order_Date"], errors="coerce")
+    df["Order_Date"] = pd.to_datetime(df["Order_Date"], format="mixed", errors="coerce")
     missing_dates = int(df["Order_Date"].isna().sum())
+    missing_values_by_column = {column: int(df[column].isna().sum()) for column in df.columns}
+    future_dates = int((df["Order_Date"] > pd.Timestamp.now().normalize()).sum())
     missing_amount = int(df["Amount"].isna().sum())
     missing_order_id = int(df["Order_ID"].isna().sum())
     duplicate_order_ids = int(df["Order_ID"].duplicated(keep=False).sum())
@@ -71,6 +73,8 @@ def clean_sales(input_path: str | Path) -> tuple[pd.DataFrame, dict]:
         "rows_missing_order_date": missing_dates,
         "rows_missing_amount": missing_amount,
         "rows_missing_order_id": missing_order_id,
+        "missing_values_by_column": missing_values_by_column,
+        "rows_with_future_order_date": future_dates,
         "duplicate_order_id_rows": duplicate_order_ids,
         "analysis_rows_with_negative_boxes": negative_boxes,
         "analysis_rows_with_nonpositive_price": zero_or_negative_price,
