@@ -79,6 +79,7 @@ FROM SalesByPersonCountry
 ORDER BY Country, Sales_Rank;
 
 -- 9) Power BI reporting view
+GO
 CREATE OR ALTER VIEW dbo.View_Sales_Dashboard AS
 SELECT Order_Date, Product, Country, Channel, Salesperson,
        Amount, Boxes_Shipped, Discount_Pct, Price_per_Box, Marketing_Spend
