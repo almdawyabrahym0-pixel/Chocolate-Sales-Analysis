@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chocolate Sales Analysis</title>
-<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" charset="utf-8"></script>
 <style>
   :root{
     --bg:#0a0d14; --card:#121828; --line:#1f2839; --text:#e9edf5; --muted:#98a2b6;
@@ -33,6 +33,11 @@
     transition:border-color .12s,color .12s}
   .pill:hover{color:var(--text);border-color:#2f3d54}
   .pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .reset{font:inherit;font-size:12px;background:none;border:none;color:var(--muted);
+    text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0;margin-left:auto}
+  .reset:hover{color:var(--text)}
+  .empty{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);
+    font-size:13px;text-align:center;padding:0 10px}
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
   .kpi .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
@@ -125,6 +130,15 @@
   const state = {c:-1, ch:-1, y:-1};
   const CFG = {responsive:true, displayModeBar:false};
   const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+  const CHART_IDS = ["c1","c2","c3","c4","c5"];
+  function clearEmpty(id){ var e=document.getElementById(id); if(e && e.querySelector('.empty')) e.innerHTML=''; }
+  function emptyCharts(){
+    CHART_IDS.forEach(function(id){
+      var e=document.getElementById(id);
+      Plotly.purge(e);
+      e.innerHTML='<div class="empty">No orders match these filters.</div>';
+    });
+  }
 
   function layout(extra){
     const base = {
@@ -163,6 +177,15 @@
     bar.appendChild(wrap);
   });
 
+  const resetBtn=document.createElement('button');
+  resetBtn.className='reset'; resetBtn.type='button'; resetBtn.textContent='Reset filters';
+  resetBtn.addEventListener('click',function(){
+    Object.keys(state).forEach(function(k){ state[k]=-1; });
+    bar.querySelectorAll('[data-key]').forEach(function(el){ el.classList.toggle('active',+el.dataset.val===-1); });
+    render();
+  });
+  bar.appendChild(resetBtn);
+
   const ok = (ci,chi,yi)=> (state.c<0||ci===state.c) && (state.ch<0||chi===state.ch) && (state.y<0||yi===state.y);
   function money(v){
     if(v>=1e9) return '$'+(v/1e9).toFixed(2)+'B';
@@ -191,7 +214,14 @@
     D.base.forEach(r=>{ if(ok(r[0],r[1],r[2])) cr.set(r[0],(cr.get(r[0])||0)+r[3]); });
     const cs = [...cr.entries()].sort((a,b)=>a[1]-b[1]).map(([i,v])=>({label:D.countries[i],v:v}));
     const cTot = cs.reduce((a,x)=>a+x.v,0);
-    if(!cs.length){ emptyAll(); return; }
+    if(!cs.length){
+      emptyCharts();
+      ['k1','k2','k3','k4'].forEach(function(id){ document.getElementById(id).textContent='\u2014'; });
+      ['k1s','k2s','k3s','k4s'].forEach(function(id){ document.getElementById(id).textContent='no orders in view'; });
+      ['n1','n2','n3','n4','n5'].forEach(function(id){ document.getElementById(id).textContent='No orders match these filters.'; });
+      return;
+    }
+    CHART_IDS.forEach(clearEmpty);
 
     Plotly.react('c1',[{
       type:'bar', orientation:'h', x:cs.map(x=>+x.v.toFixed(0)), y:cs.map(x=>x.label), cliponaxis:false,
@@ -298,15 +328,6 @@
     document.getElementById('n5').textContent = hs.length
       ? hs[0].label+' carries '+(hs[0].v/hTot*100).toFixed(1)+'% of revenue in view.'
       : 'No channels in view.';
-  }
-
-  function emptyAll(){
-    ['c1','c2','c3','c4','c5'].forEach(function(id){
-      Plotly.react(id,[], layout({showlegend:false,xaxis:{visible:false},yaxis:{visible:false},
-        annotations:[{text:'No orders match these filters',showarrow:false,font:{color:'#98a2b6',size:13},
-          xref:'paper',yref:'paper',x:0.5,y:0.5}]}),CFG);
-    });
-    ['n1','n2','n3','n4','n5'].forEach(function(id){ document.getElementById(id).textContent='No orders match these filters.'; });
   }
 
   render();
