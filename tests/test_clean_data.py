@@ -53,3 +53,28 @@ def test_rejects_missing_required_columns(tmp_path):
 
     with pytest.raises(ValueError, match="Missing required columns"):
         clean_sales(path)
+
+
+def test_parses_mixed_date_formats(tmp_path):
+    source = pd.DataFrame({
+        "Order_ID": ["A", "B", "C"],
+        "Product": ["Dark", "Milk", "White"],
+        "Country": ["AU", "AU", "JP"],
+        "Channel": ["Retail", "Online", "Wholesale"],
+        "Salesperson": ["Sam", "Lee", "Kai"],
+        "Order_Date": ["2023-08-13", "12-03-2023", "04 Apr 2022"],
+        "Discount_Pct": [5, 6, 7],
+        "Price_per_Box": [10, 12, 9],
+        "Marketing_Spend": [2, 3, 1],
+        "Boxes_Shipped": [1, 2, 3],
+        "Amount": [100, 200, 300],
+    })
+    path = tmp_path / "mixed_dates.csv"
+    source.to_csv(path, index=False)
+
+    cleaned, report = clean_sales(path)
+
+    assert len(cleaned) == 3
+    assert cleaned["Order_Date"].notna().all()
+    assert report["rows_missing_order_date"] == 0
+    assert set(cleaned["Order_Date"].dt.year) == {2022, 2023}
