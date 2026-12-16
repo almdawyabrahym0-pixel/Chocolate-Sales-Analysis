@@ -73,7 +73,7 @@
      Reusable: set the --brand* custom properties and swap the mark markup. */
   .card,.kpi{border-color:var(--brand-edge);border-top:2px solid var(--brand-rule)}
   .card:hover,.kpi:hover{border-color:var(--brand-edge-hover)}
-  .mark{font:700 9px/1 inherit;letter-spacing:.08em;color:var(--brand);opacity:.85;flex:none}
+  .mark{width:14px;height:14px;flex:none;fill:none;stroke:var(--brand);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
   .card h2{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .krow{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .krow>.k,.krow>.kl{flex:1 1 auto;min-width:0}
@@ -83,8 +83,9 @@
     border:1px solid var(--brand-line)}
   .brandmark{flex:none;display:flex;align-items:center;justify-content:center;
     width:54px;height:54px;border-radius:14px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.38)}
-  .brandmark svg{fill:var(--brand);width:29px;height:29px}
+  .brandmark svg{width:29px;height:29px;fill:none;stroke:var(--brand);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .brandmark.typo{color:var(--brand);font-weight:700;font-size:15px;letter-spacing:.05em}
+  .brandmark svg use,.mark use{pointer-events:none}
   .brandcopy{flex:1 1 420px;min-width:0}
   .brandhead h1{margin:0}
   .brandhead .sub{margin:6px 0 0}
@@ -96,10 +97,12 @@
 </style>
 </head>
 <body>
+<!-- project mark: Tabler "chocolate" (MIT) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="brandmark" viewBox="0 0 24 24"><path d="M12 21v-16"/><path d="M6 15h12"/><path d="M6 9h10.5"/><path d="M10.05 3a2.5 2.5 0 0 0 3.987 1.47a3 3 0 0 0 2.047 2.387a2.504 2.504 0 0 0 1.916 3.093v9.05a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h2.05"/></symbol></svg>
 <div class="wrap">
   <!-- brand header card: title, description and the project mark -->
     <section class="brandhead">
-      <span class="brandmark typo" aria-hidden="true">CS</span>
+      <span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><use href="#brandmark"/></svg></span>
       <div class="brandcopy">
         <h1>Chocolate Sales</h1>
         <p class="sub">199,563 orders across five countries, three channels and twelve products, January 2022 to December 2023.</p>
@@ -110,35 +113,35 @@
   <div class="filters" id="filters"></div>
 
   <div class="kpis">
-    <div class="kpi"><div class="krow"><div class="k">Revenue</div><span class="mark" aria-hidden="true">CS</span></div><div class="v" id="k1">&mdash;</div><div class="s" id="k1s">&nbsp;</div></div>
-    <div class="kpi"><div class="krow"><div class="k">Orders</div><span class="mark" aria-hidden="true">CS</span></div><div class="v" id="k2">&mdash;</div><div class="s" id="k2s">&nbsp;</div></div>
-    <div class="kpi"><div class="krow"><div class="k">Boxes shipped</div><span class="mark" aria-hidden="true">CS</span></div><div class="v" id="k3">&mdash;</div><div class="s" id="k3s">&nbsp;</div></div>
-    <div class="kpi"><div class="krow"><div class="k">Average order</div><span class="mark" aria-hidden="true">CS</span></div><div class="v" id="k4">&mdash;</div><div class="s" id="k4s">&nbsp;</div></div>
+    <div class="kpi"><div class="krow"><div class="k">Revenue</div><svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></div><div class="v" id="k1">&mdash;</div><div class="s" id="k1s">&nbsp;</div></div>
+    <div class="kpi"><div class="krow"><div class="k">Orders</div><svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></div><div class="v" id="k2">&mdash;</div><div class="s" id="k2s">&nbsp;</div></div>
+    <div class="kpi"><div class="krow"><div class="k">Boxes shipped</div><svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></div><div class="v" id="k3">&mdash;</div><div class="s" id="k3s">&nbsp;</div></div>
+    <div class="kpi"><div class="krow"><div class="k">Average order</div><svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></div><div class="v" id="k4">&mdash;</div><div class="s" id="k4s">&nbsp;</div></div>
   </div>
 
   <div class="grid">
     <div class="card">
-      <h2>Revenue by country<span class="mark" aria-hidden="true">CS</span></h2>
+      <h2>Revenue by country<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n1">Australia and Brazil together are 77% of revenue.</p>
       <div class="chart" id="c1"></div>
     </div>
     <div class="card">
-      <h2>Revenue by product<span class="mark" aria-hidden="true">CS</span></h2>
+      <h2>Revenue by product<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n2">70% Dark Bar alone is a quarter of revenue.</p>
       <div class="chart" id="c2"></div>
     </div>
     <div class="card span2">
-      <h2>Monthly revenue<span class="mark" aria-hidden="true">CS</span></h2>
+      <h2>Monthly revenue<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n3">One point per month, 25 months of orders.</p>
       <div class="chart" id="c3" style="height:280px"></div>
     </div>
     <div class="card">
-      <h2>Top 10 salespeople<span class="mark" aria-hidden="true">CS</span></h2>
+      <h2>Top 10 salespeople<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n4">Revenue per salesperson within the current filters.</p>
       <div class="chart" id="c4"></div>
     </div>
     <div class="card">
-      <h2>Revenue by channel<span class="mark" aria-hidden="true">CS</span></h2>
+      <h2>Revenue by channel<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n5">Retail, wholesale and online, as a share of revenue in view.</p>
       <div class="chart" id="c5"></div>
     </div>
