@@ -9,6 +9,9 @@
   :root{
     --bg:#0a0d14; --card:#121828; --line:#1f2839; --text:#e9edf5; --muted:#98a2b6;
     --accent:#e11d48; --bar:#33415c; --bar2:#5c6b85;
+  
+    --brand:#8A5A2B; --brand-soft:rgba(138,90,43,0.2); --brand-line:rgba(138,90,43,0.55);
+    --brand-edge:rgba(138,90,43,0.22); --brand-rule:rgba(138,90,43,0.55); --brand-edge-hover:rgba(138,90,43,0.45);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -65,52 +68,80 @@
     .filters{gap:10px 16px;padding:12px}
     .kpi .v{font-size:21px}
   }
+  /* ---- brand on the cards ------------------------------------------------
+     Project mark in every card header and KPI card, brand colour as a hairline.
+     Reusable: set the --brand* custom properties and swap the mark markup. */
+  .card,.kpi{border-color:var(--brand-edge);border-top:2px solid var(--brand-rule)}
+  .card:hover,.kpi:hover{border-color:var(--brand-edge-hover)}
+  .mark{width:14px;height:14px;flex:none;fill:none;stroke:var(--brand);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+  .card h2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .krow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .krow>.k,.krow>.kl{flex:1 1 auto;min-width:0}
+  .brandhead{display:flex;flex-wrap:wrap;gap:16px 18px;align-items:flex-start;
+    padding:20px 22px;border-radius:16px;margin:0 0 4px;
+    background:linear-gradient(135deg,var(--brand-soft) 0%,rgba(18,24,40,.94) 62%);
+    border:1px solid var(--brand-line)}
+  .brandmark{flex:none;display:flex;align-items:center;justify-content:center;
+    width:54px;height:54px;border-radius:14px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.38)}
+  .brandmark svg{width:29px;height:29px;fill:none;stroke:var(--brand);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .brandmark.typo{color:var(--brand);font-weight:700;font-size:15px;letter-spacing:.05em}
+  .brandmark svg use,.mark use{pointer-events:none}
+  .brandcopy{flex:1 1 420px;min-width:0}
+  .brandhead h1{margin:0}
+  .brandhead .sub{margin:6px 0 0}
+  .brandhead .src,.brandhead .srclink{margin-left:auto;align-self:flex-start}
+  @media (max-width:560px){
+    .brandhead{padding:16px} .brandmark{width:46px;height:46px;border-radius:12px}
+    .brandhead .src,.brandhead .srclink{margin-left:0}
+  }
 </style>
 </head>
 <body>
+<!-- project mark: Tabler "chocolate" (MIT) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="brandmark" viewBox="0 0 24 24"><path d="M12 21v-16"/><path d="M6 15h12"/><path d="M6 9h10.5"/><path d="M10.05 3a2.5 2.5 0 0 0 3.987 1.47a3 3 0 0 0 2.047 2.387a2.504 2.504 0 0 0 1.916 3.093v9.05a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h2.05"/></symbol></svg>
 <div class="wrap">
-  <header>
-    <div class="hrow">
-      <div>
+  <!-- brand header card: title, description and the project mark -->
+    <section class="brandhead">
+      <span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" role="img"><use href="#brandmark"/></svg></span>
+      <div class="brandcopy">
         <h1>Chocolate Sales</h1>
         <p class="sub">199,563 orders across five countries, three channels and twelve products, January 2022 to December 2023.</p>
       </div>
       <a class="src" href="https://github.com/almdawyabrahym0-pixel/Chocolate-Sales-Analysis" target="_blank" rel="noopener">Source data &rarr;</a>
-    </div>
-  </header>
+    </section>
 
   <div class="filters" id="filters"></div>
 
   <div class="kpis">
-    <div class="kpi"><div class="k">Revenue</div><div class="v" id="k1">&mdash;</div><div class="s" id="k1s">&nbsp;</div></div>
-    <div class="kpi"><div class="k">Orders</div><div class="v" id="k2">&mdash;</div><div class="s" id="k2s">&nbsp;</div></div>
-    <div class="kpi"><div class="k">Boxes shipped</div><div class="v" id="k3">&mdash;</div><div class="s" id="k3s">&nbsp;</div></div>
-    <div class="kpi"><div class="k">Average order</div><div class="v" id="k4">&mdash;</div><div class="s" id="k4s">&nbsp;</div></div>
+    <div class="kpi"><div class="krow"><div class="k">Revenue</div><svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></div><div class="v" id="k1">&mdash;</div><div class="s" id="k1s">&nbsp;</div></div>
+    <div class="kpi"><div class="krow"><div class="k">Orders</div><svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></div><div class="v" id="k2">&mdash;</div><div class="s" id="k2s">&nbsp;</div></div>
+    <div class="kpi"><div class="krow"><div class="k">Boxes shipped</div><svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></div><div class="v" id="k3">&mdash;</div><div class="s" id="k3s">&nbsp;</div></div>
+    <div class="kpi"><div class="krow"><div class="k">Average order</div><svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></div><div class="v" id="k4">&mdash;</div><div class="s" id="k4s">&nbsp;</div></div>
   </div>
 
   <div class="grid">
     <div class="card">
-      <h2>Revenue by country</h2>
+      <h2>Revenue by country<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n1">Australia and Brazil together are 77% of revenue.</p>
       <div class="chart" id="c1"></div>
     </div>
     <div class="card">
-      <h2>Revenue by product</h2>
+      <h2>Revenue by product<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n2">70% Dark Bar alone is a quarter of revenue.</p>
       <div class="chart" id="c2"></div>
     </div>
     <div class="card span2">
-      <h2>Monthly revenue</h2>
+      <h2>Monthly revenue<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n3">One point per month, 24 months of orders.</p>
       <div class="chart" id="c3" style="height:280px"></div>
     </div>
     <div class="card">
-      <h2>Top 10 salespeople</h2>
+      <h2>Top 10 salespeople<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n4">Revenue per salesperson within the current filters.</p>
       <div class="chart" id="c4"></div>
     </div>
     <div class="card">
-      <h2>Revenue by channel</h2>
+      <h2>Revenue by channel<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n5">Retail, wholesale and online, as a share of revenue in view.</p>
       <div class="chart" id="c5"></div>
     </div>
