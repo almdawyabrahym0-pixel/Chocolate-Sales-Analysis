@@ -17,7 +17,8 @@
 | 9 | Total recorded | sum of `Amount` over the whole file | 102,572,394.94 |
 | 10 | Total dated | sum of `Amount` where the order has a date | 102,337,823.64, the figure the dashboard reconciles to |
 | 11 | Date coverage | order dates parseable | 1 January 2022 to 31 December 2023, 437 rows undated |
-| 12 | CI tests | cleaning and SQL contract tests | `tests/test_clean_data.py` and `tests/test_sql_contract.py` run on every push |
+| 12 | CI tests | cleaning and SQL contract tests | `tests/test_clean_data.py` and `tests/test_sql_contract.py` run on every push; 13 tests pass |
+| 13 | Edge cases | negative amounts, future dates, blank text, SQL column names against the CSV header | added in `tests/test_edge_cases.py`: negative amount kept and flagged, future date counted, blank text reported not filled, SQL references only documented columns |
 
 ## What these checks mean
 
