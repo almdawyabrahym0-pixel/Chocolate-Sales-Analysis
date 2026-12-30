@@ -105,3 +105,40 @@ The SQL script is written for SQL Server (T-SQL). Adjust the import/table setup 
 **Ibrahim Al-Maadawi** — Data Analyst
 
 [GitHub profile](https://github.com/almdawyabrahym0-pixel) · [Portfolio](https://almdawyabrahym0-pixel.github.io/Portfolio/)
+
+## Architecture
+
+<p align="center">
+  <img src="docs/ARCHITECTURE.svg" alt="Chocolate sales architecture: 200,000-row CSV, Python cleaning pipeline, JSON quality report, SQL Server table, Power BI report and static page" width="100%" />
+</p>
+
+One raw CSV is cleaned once, the cleaned file and a JSON quality report are written to `outputs/`, and every report afterwards - SQL, Power BI, the web page - is meant to be reconciled against that same cleaned file rather than against the raw export.
+
+## Dashboard
+
+<p align="center">
+  <a href="https://almdawyabrahym0-pixel.github.io/Chocolate-Sales-Analysis/"><img src="Dashboard/Screens/web_overview.png" alt="Chocolate sales dashboard, live page: revenue, orders, boxes and average order value with revenue by country and product" width="100%" /></a>
+</p>
+<p align="center">
+  <img src="Dashboard/Screens/web_detail.png" alt="Chocolate sales dashboard, live page: monthly revenue, top salespeople and revenue by channel" width="100%" />
+</p>
+<p align="center"><sub>Screenshots captured from the live page on 30 December 2026, 2400 px wide.</sub></p>
+
+## Running it from zero
+
+```bash
+pip install -r requirements.txt
+python Python/clean_data.py --input Data/Chocolate_Sales.csv --output-dir outputs
+python -m pytest -q
+```
+
+The full walkthrough, including the data step and the SQL Server load, is in
+[`docs/RUNBOOK.md`](docs/RUNBOOK.md).
+
+## Documentation
+
+- [`docs/DATA_SOURCE.md`](docs/DATA_SOURCE.md) - where the data comes from, its period, size and licence.
+- [`docs/DATA_QUALITY_CHECKS.md`](docs/DATA_QUALITY_CHECKS.md) - every check run against the files, with its result.
+- [`docs/RUNBOOK.md`](docs/RUNBOOK.md) - setup, data, pipeline, SQL load and dashboard rebuild.
+
+
