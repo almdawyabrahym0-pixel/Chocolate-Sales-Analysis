@@ -161,6 +161,8 @@ Marketing spend of $19,009,477.80 is 18.6% of recorded revenue, and the average 
 
 One raw CSV is cleaned once, a cleaned file and a JSON quality report are written, and every report afterwards is reconciled against that same cleaned file rather than against the raw export.
 
+Nothing is imputed. A row with no `Order_Date` or no `Amount` is excluded and counted; every other missing value stays missing in the cleaned file (`Discount_Pct` 451, `Price_per_Box` 424, `Marketing_Spend` 421 cells). The quality flags are `pd.NA` where the value they judge is unknown, because unknown is not invalid. `Python/Python_script.ipynb` runs the same function, so the notebook and the script cannot report different numbers.
+
 ```bash
 pip install -r requirements.txt
 python Python/clean_data.py --input Data/Chocolate_Sales.csv --output-dir outputs
@@ -170,8 +172,9 @@ python -m pytest -q
 | Path | What it is |
 |---|---|
 | `Data/Chocolate_Sales.csv` | Raw source file, 200,000 rows, 11 columns |
+| `Data/Cleaned_Chocolate_Sales.xlsx` | The analysis frame the notebook writes: 199,563 dated rows, no imputed cells |
 | `Python/clean_data.py` | Reproducible cleaning and quality-report pipeline |
-| `Python/Python_script.ipynb` | Original exploratory notebook |
+| `Python/Python_script.ipynb` | The same pipeline as a walkthrough: it calls `clean_sales()`, so it cannot drift from the script |
 | `SQL/Query_chocolate_sales.sql` | T-SQL analysis queries |
 | `Dashboard/Chocolate_dashboard.pbix` | Power BI report |
 | `index.html` | Published web dashboard |
@@ -214,7 +217,7 @@ Missing values are never imputed. Median-imputing an `Amount` would invent reven
 - **Provenance is not recorded.** The repository does not document a verifiable publisher, owner or licence for the data. A public Kaggle file with the same name holds 3,282 rows, so it is not the source of this 200,000-row file. The origin stays unconfirmed, and the records should be read as an analytical dataset, not audited company results. The code is MIT licensed (`LICENSE`).
 - **Revenue is not profit.** No cost, tax or margin field exists, so no profit, margin or ROI number is produced here.
 - **Currency is not stated.** Amounts are reported as they appear in the file, without a currency label.
-- **`Amount` does not reconcile with the price fields.** `Price_per_Box x Boxes_Shipped x (1 - Discount_Pct/100)` matches the recorded `Amount` within $1 on only 8,321 of 200,000 rows (4.2%); the two are correlated (r = 0.88) but not equal. Every revenue figure here is the recorded `Amount`, and it cannot be recomputed from the transaction fields. Treat `Amount` as the reported value and the other columns as separate attributes, not as a formula.
+- **`Amount` does not reconcile with the price fields.** `Price_per_Box x Boxes_Shipped x (1 - Discount_Pct/100)` matches the recorded `Amount` within $1 on only 8,321 of the 200,000 raw rows (8,309 of the 199,563 dated rows; 4.2% either way); the two are correlated (r = 0.88) but not equal. Every revenue figure here is the recorded `Amount`, and it cannot be recomputed from the transaction fields. Treat `Amount` as the reported value and the other columns as separate attributes, not as a formula.
 - **Row grain is assumed.** Each row is treated as one order line because `Order_ID` is unique. Whether a row is a line or a whole order is not documented by the source.
 - **Daily trends are unreliable.** Ambiguous day/month strings need the source's locale convention confirmed before any day-level reading.
 - **Open work:** confirm the dataset source and licence, reconcile the Power BI and HTML reports to the same cleaned file, and establish whether negative quantities are returns.
