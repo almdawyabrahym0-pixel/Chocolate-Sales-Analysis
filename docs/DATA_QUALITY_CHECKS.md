@@ -20,6 +20,8 @@
 | 12 | CI tests | cleaning and SQL contract tests | `tests/test_clean_data.py` and `tests/test_sql_contract.py` run on every push; 13 tests pass |
 | 13 | Edge cases | negative amounts, future dates, blank text, SQL column names against the CSV header | added in `tests/test_edge_cases.py`: negative amount kept and flagged, future date counted, blank text reported not filled, SQL references only documented columns |
 
+| 14 | `Amount` reconciliation | `Price_per_Box x Boxes_Shipped x (1 - Discount_Pct/100)` against the recorded `Amount` | 8,321 of 200,000 rows agree within $1 (4.2%); correlation 0.88. `Amount` is used as reported and is not derivable from the price, quantity and discount columns. |
+
 ## What these checks mean
 
 Missing amounts are never imputed, because imputing revenue invents money. Rows with negative quantities stay in the file and are reported, and the two totals above exist so anyone can see exactly how much recorded value sits outside the dated series.
